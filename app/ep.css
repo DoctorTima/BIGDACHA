@@ -1,0 +1,31 @@
+/* Эскизный проект: листы, самопроверка, панель выгрузки. Общие для конструктора и конфигуратора. */
+.chk-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 14px; line-height: 20px; }
+.chk-l li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; }
+.chk-l li > span:first-child { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; font-size: 12px; font-weight: 700; color: #fff; background: #767676; }
+.chk-l li.ok > span:first-child { background: var(--ok); }
+.chk-l li.warn > span:first-child { background: #8a5a00; }
+.chk-l li.error > span:first-child { background: var(--error); }
+
+.panel { display: grid; gap: 20px; align-content: start; }
+.panel h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.panel .field { display: grid; gap: 6px; }
+.panel .field label { font-size: 14px; font-weight: 600; }
+
+/* шаг 5: эскизный проект */
+.ep { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); gap: 40px; align-items: start; }
+@media (max-width: 1023px) { .ep { grid-template-columns: 1fr; } }
+.sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+.sht { display: block; border: 1px solid var(--line); background: #fff; padding: 0; cursor: zoom-in; text-align: left; font: inherit; transition: border-color var(--t-fast) var(--ease); }
+.sht:hover { border-color: #000; }
+.sht img { display: block; width: 100%; height: auto; aspect-ratio: 420 / 297; background: #fff; }
+.sht span { display: block; padding: 6px 9px 8px; font-size: 13px; line-height: 18px; }
+.sht--ph { aspect-ratio: 420 / 297; background: linear-gradient(90deg, var(--soft) 0, #fafaf8 50%, var(--soft) 100%) 0 0 / 200% 100%; animation: shimmer 1.4s linear infinite; cursor: default; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .sht--ph { animation: none; } }
+.sheet-big { width: 100%; height: auto; border: 1px solid var(--line); }
+.chk-l.mt { margin-top: 12px; }
+
+.exports { display: grid; gap: 10px; }
+.exports .btn { justify-content: space-between; }
+
+.list { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 15px; line-height: 22px; }

@@ -1,0 +1,2718 @@
+{
+  "schema": "bigdacha.windows.v1",
+  "policy": {
+    "center_delta_max_m": 0.6,
+    "width_delta_max_m": 0.6,
+    "min_width_m": 0.45,
+    "max_width_m": 3.2,
+    "height_delta_max_m": 0.5,
+    "min_height_m": 0.42,
+    "max_height_m": 3.45,
+    "sill_delta_max_m": 0.4,
+    "min_sill_m": 0.04,
+    "max_sill_m": 1.68,
+    "corner_clearance_m": 0.25,
+    "neighbor_clearance_m": 0.08,
+    "partition_clearance_m": 0.1,
+    "partition_endpoint_tolerance_m": 0.36,
+    "roof_clearance_m": 0.2,
+    "entry_doors_editable": false,
+    "epsilon_m": 1e-06,
+    "step_recommendation_m": 0.01,
+    "policy_label": "Ограничения архитектурного демо, не согласование производителя. В унаследованной узкой паре/у перегородки нельзя уменьшать исходный просвет."
+  },
+  "projects": {
+    "sauna": {
+      "slug": "sauna",
+      "title": "Гостевой–сауна",
+      "length_m": 7,
+      "depth_m": 5.2,
+      "floor_y_m": 0.22,
+      "eave_y_m": 3.03,
+      "ridge_y_m": 3.98,
+      "wall_core_m": 0.252,
+      "facade_board_pitch_m": 0.142,
+      "facade_board_gap_m": 0.0068,
+      "window_frame_m": 0.057,
+      "frame_reveal_m": 0.064,
+      "roof_head_clearance_m": 0.2,
+      "sign": 1,
+      "front_side": "S",
+      "base_finish": "wood",
+      "datum": "Проёмы: локально +м от верха/левого края листа; высоты проёма даны относительно чистого пола. Xw=sign*(x−L/2); Yw=z; Zw=sign*(v−D/2).",
+      "side_data": {
+        "N": {
+          "length_m": 7,
+          "junctions_m": [
+            4.94
+          ]
+        },
+        "S": {
+          "length_m": 7,
+          "junctions_m": [
+            4.94
+          ]
+        },
+        "W": {
+          "length_m": 5.2,
+          "junctions_m": []
+        },
+        "E": {
+          "length_m": 5.2,
+          "junctions_m": [
+            2.66
+          ]
+        }
+      },
+      "windows": [
+        {
+          "id": "N01",
+          "side": "N",
+          "family": "r",
+          "leaves": 1,
+          "start_m": 1.36,
+          "end_m": 3.21,
+          "center_m": 2.285,
+          "width_m": 1.85,
+          "sill_m": 1.26,
+          "height_m": 0.99,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              1.685,
+              2.885
+            ],
+            "width_m": [
+              1.25,
+              2.45
+            ],
+            "height_m": [
+              0.49,
+              1.49
+            ],
+            "sill_m": [
+              0.86,
+              1.66
+            ]
+          },
+          "head_start_m": 2.25,
+          "head_end_m": 2.25
+        },
+        {
+          "id": "N02",
+          "side": "N",
+          "family": "s",
+          "leaves": 1,
+          "start_m": 5.12,
+          "end_m": 5.9,
+          "center_m": 5.51,
+          "width_m": 0.78,
+          "sill_m": 0.88,
+          "height_m": 1.37,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              4.91,
+              6.11
+            ],
+            "width_m": [
+              0.45,
+              1.38
+            ],
+            "height_m": [
+              0.87,
+              1.87
+            ],
+            "sill_m": [
+              0.48,
+              1.28
+            ]
+          },
+          "head_start_m": 2.25,
+          "head_end_m": 2.25
+        },
+        {
+          "id": "S01",
+          "side": "S",
+          "family": "d",
+          "leaves": 2,
+          "start_m": 0.58,
+          "end_m": 2.51,
+          "center_m": 1.545,
+          "width_m": 1.93,
+          "sill_m": 0.012,
+          "height_m": 2.248,
+          "editable": false,
+          "limits": {
+            "center_m": [
+              0.945,
+              2.145
+            ],
+            "width_m": [
+              1.33,
+              2.53
+            ],
+            "height_m": [
+              1.748,
+              2.748
+            ],
+            "sill_m": [
+              0.012,
+              0.412
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "S02",
+          "side": "S",
+          "family": "s",
+          "leaves": 1,
+          "start_m": 5.63,
+          "end_m": 6.44,
+          "center_m": 6.035,
+          "width_m": 0.81,
+          "sill_m": 0.88,
+          "height_m": 1.37,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              5.435,
+              6.635
+            ],
+            "width_m": [
+              0.45,
+              1.41
+            ],
+            "height_m": [
+              0.87,
+              1.87
+            ],
+            "sill_m": [
+              0.48,
+              1.28
+            ]
+          },
+          "head_start_m": 2.25,
+          "head_end_m": 2.25
+        },
+        {
+          "id": "W01",
+          "side": "W",
+          "family": "g",
+          "leaves": 1,
+          "start_m": 1.61,
+          "end_m": 2.81,
+          "center_m": 2.21,
+          "width_m": 1.2,
+          "sill_m": 0.045,
+          "height_m": 3.1525,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              1.61,
+              2.81
+            ],
+            "width_m": [
+              0.6,
+              1.8
+            ],
+            "height_m": [
+              2.6525,
+              3.45
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.978269,
+          "head_end_m": 3.263269
+        }
+      ]
+    },
+    "insterburg": {
+      "slug": "insterburg",
+      "title": "Инстербург",
+      "length_m": 10,
+      "depth_m": 8,
+      "floor_y_m": 0.22,
+      "eave_y_m": 3.03,
+      "ridge_y_m": 4.48,
+      "wall_core_m": 0.252,
+      "facade_board_pitch_m": 0.142,
+      "facade_board_gap_m": 0.0068,
+      "window_frame_m": 0.057,
+      "frame_reveal_m": 0.064,
+      "roof_head_clearance_m": 0.2,
+      "sign": -1,
+      "front_side": "N",
+      "base_finish": "wood",
+      "datum": "Проёмы: локально +м от верха/левого края листа; высоты проёма даны относительно чистого пола. Xw=sign*(x−L/2); Yw=z; Zw=sign*(v−D/2).",
+      "side_data": {
+        "N": {
+          "length_m": 10,
+          "junctions_m": [
+            4.01,
+            5.91
+          ]
+        },
+        "S": {
+          "length_m": 10,
+          "junctions_m": [
+            3.39,
+            5.18,
+            6.44
+          ]
+        },
+        "W": {
+          "length_m": 8,
+          "junctions_m": [
+            4.04
+          ]
+        },
+        "E": {
+          "length_m": 8,
+          "junctions_m": []
+        }
+      },
+      "windows": [
+        {
+          "id": "N01",
+          "side": "N",
+          "family": "t",
+          "leaves": 2,
+          "start_m": 0.85,
+          "end_m": 3.23,
+          "center_m": 2.04,
+          "width_m": 2.38,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              1.44,
+              2.64
+            ],
+            "width_m": [
+              1.78,
+              2.98
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "N02",
+          "side": "N",
+          "family": "d",
+          "leaves": 1,
+          "start_m": 4.83,
+          "end_m": 5.84,
+          "center_m": 5.335,
+          "width_m": 1.01,
+          "sill_m": 0.012,
+          "height_m": 2.248,
+          "editable": false,
+          "limits": {
+            "center_m": [
+              4.735,
+              5.935
+            ],
+            "width_m": [
+              0.45,
+              1.61
+            ],
+            "height_m": [
+              1.748,
+              2.748
+            ],
+            "sill_m": [
+              0.012,
+              0.412
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "N03",
+          "side": "N",
+          "family": "t",
+          "leaves": 2,
+          "start_m": 6.76,
+          "end_m": 9.17,
+          "center_m": 7.965,
+          "width_m": 2.41,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              7.365,
+              8.565
+            ],
+            "width_m": [
+              1.81,
+              3.01
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "S01",
+          "side": "S",
+          "family": "t",
+          "leaves": 2,
+          "start_m": 0.77,
+          "end_m": 2.58,
+          "center_m": 1.675,
+          "width_m": 1.81,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              1.075,
+              2.275
+            ],
+            "width_m": [
+              1.21,
+              2.41
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "S02",
+          "side": "S",
+          "family": "s",
+          "leaves": 1,
+          "start_m": 4.25,
+          "end_m": 5.15,
+          "center_m": 4.7,
+          "width_m": 0.9,
+          "sill_m": 0.88,
+          "height_m": 1.37,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              4.1,
+              5.3
+            ],
+            "width_m": [
+              0.45,
+              1.5
+            ],
+            "height_m": [
+              0.87,
+              1.87
+            ],
+            "sill_m": [
+              0.48,
+              1.28
+            ]
+          },
+          "head_start_m": 2.25,
+          "head_end_m": 2.25
+        },
+        {
+          "id": "S03",
+          "side": "S",
+          "family": "h",
+          "leaves": 1,
+          "start_m": 5.51,
+          "end_m": 6.31,
+          "center_m": 5.91,
+          "width_m": 0.8,
+          "sill_m": 1.45,
+          "height_m": 0.8,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              5.31,
+              6.51
+            ],
+            "width_m": [
+              0.45,
+              1.4
+            ],
+            "height_m": [
+              0.42,
+              1.3
+            ],
+            "sill_m": [
+              1.05,
+              1.68
+            ]
+          },
+          "head_start_m": 2.25,
+          "head_end_m": 2.25
+        },
+        {
+          "id": "S04",
+          "side": "S",
+          "family": "r",
+          "leaves": 1,
+          "start_m": 7.23,
+          "end_m": 9.29,
+          "center_m": 8.26,
+          "width_m": 2.06,
+          "sill_m": 1.26,
+          "height_m": 0.99,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              7.66,
+              8.86
+            ],
+            "width_m": [
+              1.46,
+              2.66
+            ],
+            "height_m": [
+              0.49,
+              1.49
+            ],
+            "sill_m": [
+              0.86,
+              1.66
+            ]
+          },
+          "head_start_m": 2.25,
+          "head_end_m": 2.25
+        },
+        {
+          "id": "E01",
+          "side": "E",
+          "family": "t",
+          "leaves": 1,
+          "start_m": 0.8,
+          "end_m": 2.57,
+          "center_m": 1.685,
+          "width_m": 1.77,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              1.085,
+              2.285
+            ],
+            "width_m": [
+              1.17,
+              2.37
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        }
+      ]
+    },
+    "palmniken": {
+      "slug": "palmniken",
+      "title": "Пальмникен",
+      "length_m": 13.5,
+      "depth_m": 8,
+      "floor_y_m": 0.22,
+      "eave_y_m": 3.03,
+      "ridge_y_m": 4.48,
+      "wall_core_m": 0.252,
+      "facade_board_pitch_m": 0.142,
+      "facade_board_gap_m": 0.0068,
+      "window_frame_m": 0.057,
+      "frame_reveal_m": 0.064,
+      "roof_head_clearance_m": 0.2,
+      "sign": 1,
+      "front_side": "S",
+      "base_finish": "wood",
+      "datum": "Проёмы: локально +м от верха/левого края листа; высоты проёма даны относительно чистого пола. Xw=sign*(x−L/2); Yw=z; Zw=sign*(v−D/2).",
+      "side_data": {
+        "N": {
+          "length_m": 13.5,
+          "junctions_m": [
+            4.17,
+            6.3,
+            9.0,
+            10.58
+          ]
+        },
+        "S": {
+          "length_m": 13.5,
+          "junctions_m": [
+            6.59,
+            10.58
+          ]
+        },
+        "W": {
+          "length_m": 8,
+          "junctions_m": []
+        },
+        "E": {
+          "length_m": 8,
+          "junctions_m": [
+            3.99
+          ]
+        }
+      },
+      "windows": [
+        {
+          "id": "N01",
+          "side": "N",
+          "family": "r",
+          "leaves": 1,
+          "start_m": 1.1,
+          "end_m": 3.12,
+          "center_m": 2.11,
+          "width_m": 2.02,
+          "sill_m": 1.26,
+          "height_m": 0.99,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              1.51,
+              2.71
+            ],
+            "width_m": [
+              1.42,
+              2.62
+            ],
+            "height_m": [
+              0.49,
+              1.49
+            ],
+            "sill_m": [
+              0.86,
+              1.66
+            ]
+          },
+          "head_start_m": 2.25,
+          "head_end_m": 2.25
+        },
+        {
+          "id": "N02",
+          "side": "N",
+          "family": "h",
+          "leaves": 1,
+          "start_m": 4.64,
+          "end_m": 5.75,
+          "center_m": 5.195,
+          "width_m": 1.11,
+          "sill_m": 1.45,
+          "height_m": 0.8,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              4.595,
+              5.795
+            ],
+            "width_m": [
+              0.51,
+              1.71
+            ],
+            "height_m": [
+              0.42,
+              1.3
+            ],
+            "sill_m": [
+              1.05,
+              1.68
+            ]
+          },
+          "head_start_m": 2.25,
+          "head_end_m": 2.25
+        },
+        {
+          "id": "N03",
+          "side": "N",
+          "family": "d",
+          "leaves": 2,
+          "start_m": 7.01,
+          "end_m": 8.73,
+          "center_m": 7.87,
+          "width_m": 1.72,
+          "sill_m": 0.012,
+          "height_m": 2.248,
+          "editable": false,
+          "limits": {
+            "center_m": [
+              7.27,
+              8.47
+            ],
+            "width_m": [
+              1.12,
+              2.32
+            ],
+            "height_m": [
+              1.748,
+              2.748
+            ],
+            "sill_m": [
+              0.012,
+              0.412
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "N04",
+          "side": "N",
+          "family": "s",
+          "leaves": 1,
+          "start_m": 9.44,
+          "end_m": 10.25,
+          "center_m": 9.845,
+          "width_m": 0.81,
+          "sill_m": 0.88,
+          "height_m": 1.37,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              9.245,
+              10.445
+            ],
+            "width_m": [
+              0.45,
+              1.41
+            ],
+            "height_m": [
+              0.87,
+              1.87
+            ],
+            "sill_m": [
+              0.48,
+              1.28
+            ]
+          },
+          "head_start_m": 2.25,
+          "head_end_m": 2.25
+        },
+        {
+          "id": "N05",
+          "side": "N",
+          "family": "t",
+          "leaves": 2,
+          "start_m": 11.32,
+          "end_m": 12.92,
+          "center_m": 12.12,
+          "width_m": 1.6,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              11.52,
+              12.72
+            ],
+            "width_m": [
+              1.0,
+              2.2
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "S01",
+          "side": "S",
+          "family": "t",
+          "leaves": 2,
+          "start_m": 0.68,
+          "end_m": 3.34,
+          "center_m": 2.01,
+          "width_m": 2.66,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              1.41,
+              2.61
+            ],
+            "width_m": [
+              2.06,
+              3.2
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "S02",
+          "side": "S",
+          "family": "t",
+          "leaves": 2,
+          "start_m": 3.4,
+          "end_m": 5.99,
+          "center_m": 4.695,
+          "width_m": 2.59,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              4.095,
+              5.295
+            ],
+            "width_m": [
+              1.99,
+              3.19
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "S03",
+          "side": "S",
+          "family": "t",
+          "leaves": 2,
+          "start_m": 7.44,
+          "end_m": 9.85,
+          "center_m": 8.645,
+          "width_m": 2.41,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              8.045,
+              9.245
+            ],
+            "width_m": [
+              1.81,
+              3.01
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "W01",
+          "side": "W",
+          "family": "g",
+          "leaves": 1,
+          "start_m": 4.98,
+          "end_m": 6.0,
+          "center_m": 5.49,
+          "width_m": 1.02,
+          "sill_m": 0.045,
+          "height_m": 3.254875,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              4.89,
+              6.09
+            ],
+            "width_m": [
+              0.45,
+              1.62
+            ],
+            "height_m": [
+              2.754875,
+              3.45
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 3.48475,
+          "head_end_m": 3.115
+        }
+      ]
+    },
+    "pillau": {
+      "slug": "pillau",
+      "title": "Пиллау",
+      "length_m": 14.493,
+      "depth_m": 8.034,
+      "floor_y_m": 0.22,
+      "eave_y_m": 3.03,
+      "ridge_y_m": 4.48,
+      "wall_core_m": 0.252,
+      "facade_board_pitch_m": 0.142,
+      "facade_board_gap_m": 0.0068,
+      "window_frame_m": 0.057,
+      "frame_reveal_m": 0.064,
+      "roof_head_clearance_m": 0.2,
+      "sign": 1,
+      "front_side": "S",
+      "base_finish": "black",
+      "datum": "Проёмы: локально +м от верха/левого края листа; высоты проёма даны относительно чистого пола. Xw=sign*(x−L/2); Yw=z; Zw=sign*(v−D/2).",
+      "side_data": {
+        "N": {
+          "length_m": 14.493,
+          "junctions_m": [
+            4.5,
+            6.28,
+            8.8,
+            11.16
+          ]
+        },
+        "S": {
+          "length_m": 14.493,
+          "junctions_m": [
+            6.82,
+            10.03
+          ]
+        },
+        "W": {
+          "length_m": 8.034,
+          "junctions_m": []
+        },
+        "E": {
+          "length_m": 8.034,
+          "junctions_m": [
+            4.03
+          ]
+        }
+      },
+      "windows": [
+        {
+          "id": "N01",
+          "side": "N",
+          "family": "r",
+          "leaves": 1,
+          "start_m": 2.24,
+          "end_m": 3.89,
+          "center_m": 3.065,
+          "width_m": 1.65,
+          "sill_m": 1.26,
+          "height_m": 0.99,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              2.465,
+              3.665
+            ],
+            "width_m": [
+              1.05,
+              2.25
+            ],
+            "height_m": [
+              0.49,
+              1.49
+            ],
+            "sill_m": [
+              0.86,
+              1.66
+            ]
+          },
+          "head_start_m": 2.25,
+          "head_end_m": 2.25
+        },
+        {
+          "id": "N02",
+          "side": "N",
+          "family": "s",
+          "leaves": 1,
+          "start_m": 4.96,
+          "end_m": 5.94,
+          "center_m": 5.45,
+          "width_m": 0.98,
+          "sill_m": 0.88,
+          "height_m": 1.37,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              4.85,
+              6.05
+            ],
+            "width_m": [
+              0.45,
+              1.58
+            ],
+            "height_m": [
+              0.87,
+              1.87
+            ],
+            "sill_m": [
+              0.48,
+              1.28
+            ]
+          },
+          "head_start_m": 2.25,
+          "head_end_m": 2.25
+        },
+        {
+          "id": "N03",
+          "side": "N",
+          "family": "d",
+          "leaves": 2,
+          "start_m": 6.13,
+          "end_m": 7.99,
+          "center_m": 7.06,
+          "width_m": 1.86,
+          "sill_m": 0.012,
+          "height_m": 2.248,
+          "editable": false,
+          "limits": {
+            "center_m": [
+              6.46,
+              7.66
+            ],
+            "width_m": [
+              1.26,
+              2.46
+            ],
+            "height_m": [
+              1.748,
+              2.748
+            ],
+            "sill_m": [
+              0.012,
+              0.412
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "N04",
+          "side": "N",
+          "family": "s",
+          "leaves": 1,
+          "start_m": 10.38,
+          "end_m": 11.12,
+          "center_m": 10.75,
+          "width_m": 0.74,
+          "sill_m": 0.88,
+          "height_m": 1.37,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              10.15,
+              11.35
+            ],
+            "width_m": [
+              0.45,
+              1.34
+            ],
+            "height_m": [
+              0.87,
+              1.87
+            ],
+            "sill_m": [
+              0.48,
+              1.28
+            ]
+          },
+          "head_start_m": 2.25,
+          "head_end_m": 2.25
+        },
+        {
+          "id": "S01",
+          "side": "S",
+          "family": "t",
+          "leaves": 1,
+          "start_m": 1.04,
+          "end_m": 3.68,
+          "center_m": 2.36,
+          "width_m": 2.64,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              1.76,
+              2.96
+            ],
+            "width_m": [
+              2.04,
+              3.2
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "S02",
+          "side": "S",
+          "family": "t",
+          "leaves": 1,
+          "start_m": 3.77,
+          "end_m": 6.32,
+          "center_m": 5.045,
+          "width_m": 2.55,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              4.445,
+              5.645
+            ],
+            "width_m": [
+              1.95,
+              3.15
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "S03",
+          "side": "S",
+          "family": "t",
+          "leaves": 1,
+          "start_m": 7.46,
+          "end_m": 8.6,
+          "center_m": 8.03,
+          "width_m": 1.14,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              7.43,
+              8.63
+            ],
+            "width_m": [
+              0.54,
+              1.74
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "S04",
+          "side": "S",
+          "family": "t",
+          "leaves": 1,
+          "start_m": 10.98,
+          "end_m": 13.49,
+          "center_m": 12.235,
+          "width_m": 2.51,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              11.635,
+              12.835
+            ],
+            "width_m": [
+              1.91,
+              3.11
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "W01",
+          "side": "W",
+          "family": "g",
+          "leaves": 1,
+          "start_m": 2.17,
+          "end_m": 2.99,
+          "center_m": 2.58,
+          "width_m": 0.82,
+          "sill_m": 0.045,
+          "height_m": 3.276292,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              1.98,
+              3.18
+            ],
+            "width_m": [
+              0.45,
+              1.42
+            ],
+            "height_m": [
+              2.776292,
+              3.45
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 3.173296,
+          "head_end_m": 3.469288
+        },
+        {
+          "id": "W02",
+          "side": "W",
+          "family": "g",
+          "leaves": 1,
+          "start_m": 5.14,
+          "end_m": 6.01,
+          "center_m": 5.575,
+          "width_m": 0.87,
+          "sill_m": 0.045,
+          "height_m": 3.232615,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              4.975,
+              6.175
+            ],
+            "width_m": [
+              0.45,
+              1.47
+            ],
+            "height_m": [
+              2.732615,
+              3.45
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 3.434635,
+          "head_end_m": 3.120595
+        },
+        {
+          "id": "E01",
+          "side": "E",
+          "family": "t",
+          "leaves": 2,
+          "start_m": 0.63,
+          "end_m": 3.12,
+          "center_m": 1.875,
+          "width_m": 2.49,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              1.275,
+              2.475
+            ],
+            "width_m": [
+              1.89,
+              3.09
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        }
+      ]
+    },
+    "kranz": {
+      "slug": "kranz",
+      "title": "Кранц",
+      "length_m": 15.5,
+      "depth_m": 8.034,
+      "floor_y_m": 0.22,
+      "eave_y_m": 3.03,
+      "ridge_y_m": 4.48,
+      "wall_core_m": 0.252,
+      "facade_board_pitch_m": 0.142,
+      "facade_board_gap_m": 0.0068,
+      "window_frame_m": 0.057,
+      "frame_reveal_m": 0.064,
+      "roof_head_clearance_m": 0.2,
+      "sign": -1,
+      "front_side": "N",
+      "base_finish": "wood",
+      "datum": "Проёмы: локально +м от верха/левого края листа; высоты проёма даны относительно чистого пола. Xw=sign*(x−L/2); Yw=z; Zw=sign*(v−D/2).",
+      "side_data": {
+        "N": {
+          "length_m": 15.5,
+          "junctions_m": [
+            6.63,
+            11.23
+          ]
+        },
+        "S": {
+          "length_m": 15.5,
+          "junctions_m": [
+            4.48,
+            6.28,
+            8.79,
+            10.66,
+            12.63
+          ]
+        },
+        "W": {
+          "length_m": 8.034,
+          "junctions_m": []
+        },
+        "E": {
+          "length_m": 8.034,
+          "junctions_m": [
+            4.12
+          ]
+        }
+      },
+      "windows": [
+        {
+          "id": "N01",
+          "side": "N",
+          "family": "t",
+          "leaves": 2,
+          "start_m": 1.04,
+          "end_m": 3.49,
+          "center_m": 2.265,
+          "width_m": 2.45,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              1.665,
+              2.865
+            ],
+            "width_m": [
+              1.85,
+              3.05
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "N02",
+          "side": "N",
+          "family": "t",
+          "leaves": 2,
+          "start_m": 3.61,
+          "end_m": 6.03,
+          "center_m": 4.82,
+          "width_m": 2.42,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              4.22,
+              5.42
+            ],
+            "width_m": [
+              1.82,
+              3.02
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "N03",
+          "side": "N",
+          "family": "t",
+          "leaves": 1,
+          "start_m": 6.94,
+          "end_m": 8.72,
+          "center_m": 7.83,
+          "width_m": 1.78,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              7.23,
+              8.43
+            ],
+            "width_m": [
+              1.18,
+              2.38
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "N04",
+          "side": "N",
+          "family": "t",
+          "leaves": 2,
+          "start_m": 12.29,
+          "end_m": 14.47,
+          "center_m": 13.38,
+          "width_m": 2.18,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              12.78,
+              13.98
+            ],
+            "width_m": [
+              1.58,
+              2.78
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "S01",
+          "side": "S",
+          "family": "r",
+          "leaves": 1,
+          "start_m": 1.37,
+          "end_m": 3.77,
+          "center_m": 2.57,
+          "width_m": 2.4,
+          "sill_m": 1.26,
+          "height_m": 0.99,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              1.97,
+              3.17
+            ],
+            "width_m": [
+              1.8,
+              3.0
+            ],
+            "height_m": [
+              0.49,
+              1.49
+            ],
+            "sill_m": [
+              0.86,
+              1.66
+            ]
+          },
+          "head_start_m": 2.25,
+          "head_end_m": 2.25
+        },
+        {
+          "id": "S02",
+          "side": "S",
+          "family": "h",
+          "leaves": 1,
+          "start_m": 4.93,
+          "end_m": 5.93,
+          "center_m": 5.43,
+          "width_m": 1.0,
+          "sill_m": 1.45,
+          "height_m": 0.8,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              4.83,
+              6.03
+            ],
+            "width_m": [
+              0.45,
+              1.6
+            ],
+            "height_m": [
+              0.42,
+              1.3
+            ],
+            "sill_m": [
+              1.05,
+              1.68
+            ]
+          },
+          "head_start_m": 2.25,
+          "head_end_m": 2.25
+        },
+        {
+          "id": "S03",
+          "side": "S",
+          "family": "d",
+          "leaves": 2,
+          "start_m": 6.53,
+          "end_m": 8.07,
+          "center_m": 7.3,
+          "width_m": 1.54,
+          "sill_m": 0.012,
+          "height_m": 2.248,
+          "editable": false,
+          "limits": {
+            "center_m": [
+              6.7,
+              7.9
+            ],
+            "width_m": [
+              0.94,
+              2.14
+            ],
+            "height_m": [
+              1.748,
+              2.748
+            ],
+            "sill_m": [
+              0.012,
+              0.412
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "S04",
+          "side": "S",
+          "family": "h",
+          "leaves": 1,
+          "start_m": 9.27,
+          "end_m": 10.26,
+          "center_m": 9.765,
+          "width_m": 0.99,
+          "sill_m": 1.45,
+          "height_m": 0.8,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              9.165,
+              10.365
+            ],
+            "width_m": [
+              0.45,
+              1.59
+            ],
+            "height_m": [
+              0.42,
+              1.3
+            ],
+            "sill_m": [
+              1.05,
+              1.68
+            ]
+          },
+          "head_start_m": 2.25,
+          "head_end_m": 2.25
+        },
+        {
+          "id": "S05",
+          "side": "S",
+          "family": "t",
+          "leaves": 1,
+          "start_m": 11.17,
+          "end_m": 12.17,
+          "center_m": 11.67,
+          "width_m": 1.0,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              11.07,
+              12.27
+            ],
+            "width_m": [
+              0.45,
+              1.6
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "W01",
+          "side": "W",
+          "family": "g",
+          "leaves": 1,
+          "start_m": 0.67,
+          "end_m": 2.15,
+          "center_m": 1.41,
+          "width_m": 1.48,
+          "sill_m": 0.045,
+          "height_m": 2.853962,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              0.81,
+              2.01
+            ],
+            "width_m": [
+              0.88,
+              2.08
+            ],
+            "height_m": [
+              2.353962,
+              3.353962
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.631847,
+          "head_end_m": 3.166077
+        },
+        {
+          "id": "W02",
+          "side": "W",
+          "family": "g",
+          "leaves": 1,
+          "start_m": 2.26,
+          "end_m": 3.9,
+          "center_m": 3.08,
+          "width_m": 1.64,
+          "sill_m": 0.045,
+          "height_m": 3.456775,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              2.48,
+              3.68
+            ],
+            "width_m": [
+              1.04,
+              2.24
+            ],
+            "height_m": [
+              2.956775,
+              3.456775
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 3.205783,
+          "head_end_m": 3.797767
+        },
+        {
+          "id": "E01",
+          "side": "E",
+          "family": "t",
+          "leaves": 2,
+          "start_m": 4.41,
+          "end_m": 6.79,
+          "center_m": 5.6,
+          "width_m": 2.38,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              5.0,
+              6.2
+            ],
+            "width_m": [
+              1.78,
+              2.98
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        }
+      ]
+    },
+    "labiau": {
+      "slug": "labiau",
+      "title": "Лабиау",
+      "length_m": 16.493,
+      "depth_m": 8.034,
+      "floor_y_m": 0.22,
+      "eave_y_m": 3.03,
+      "ridge_y_m": 4.48,
+      "wall_core_m": 0.252,
+      "facade_board_pitch_m": 0.142,
+      "facade_board_gap_m": 0.0068,
+      "window_frame_m": 0.057,
+      "frame_reveal_m": 0.064,
+      "roof_head_clearance_m": 0.2,
+      "sign": -1,
+      "front_side": "N",
+      "base_finish": "wood",
+      "datum": "Проёмы: локально +м от верха/левого края листа; высоты проёма даны относительно чистого пола. Xw=sign*(x−L/2); Yw=z; Zw=sign*(v−D/2).",
+      "side_data": {
+        "N": {
+          "length_m": 16.493,
+          "junctions_m": [
+            6.78,
+            9.93,
+            11.94
+          ]
+        },
+        "S": {
+          "length_m": 16.493,
+          "junctions_m": [
+            4.54,
+            6.26,
+            8.79,
+            10.78,
+            13.08
+          ]
+        },
+        "W": {
+          "length_m": 8.034,
+          "junctions_m": []
+        },
+        "E": {
+          "length_m": 8.034,
+          "junctions_m": [
+            4.02
+          ]
+        }
+      },
+      "windows": [
+        {
+          "id": "N01",
+          "side": "N",
+          "family": "t",
+          "leaves": 2,
+          "start_m": 1.27,
+          "end_m": 3.59,
+          "center_m": 2.43,
+          "width_m": 2.32,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              1.83,
+              3.03
+            ],
+            "width_m": [
+              1.72,
+              2.92
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "N02",
+          "side": "N",
+          "family": "t",
+          "leaves": 2,
+          "start_m": 3.77,
+          "end_m": 6.08,
+          "center_m": 4.925,
+          "width_m": 2.31,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              4.325,
+              5.525
+            ],
+            "width_m": [
+              1.71,
+              2.91
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "N03",
+          "side": "N",
+          "family": "t",
+          "leaves": 1,
+          "start_m": 7.61,
+          "end_m": 9.17,
+          "center_m": 8.39,
+          "width_m": 1.56,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              7.79,
+              8.99
+            ],
+            "width_m": [
+              0.96,
+              2.16
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "N04",
+          "side": "N",
+          "family": "t",
+          "leaves": 2,
+          "start_m": 13.13,
+          "end_m": 15.29,
+          "center_m": 14.21,
+          "width_m": 2.16,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              13.61,
+              14.81
+            ],
+            "width_m": [
+              1.56,
+              2.76
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "S01",
+          "side": "S",
+          "family": "r",
+          "leaves": 1,
+          "start_m": 1.41,
+          "end_m": 3.85,
+          "center_m": 2.63,
+          "width_m": 2.44,
+          "sill_m": 1.26,
+          "height_m": 0.99,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              2.03,
+              3.23
+            ],
+            "width_m": [
+              1.84,
+              3.04
+            ],
+            "height_m": [
+              0.49,
+              1.49
+            ],
+            "sill_m": [
+              0.86,
+              1.66
+            ]
+          },
+          "head_start_m": 2.25,
+          "head_end_m": 2.25
+        },
+        {
+          "id": "S02",
+          "side": "S",
+          "family": "h",
+          "leaves": 1,
+          "start_m": 4.81,
+          "end_m": 5.95,
+          "center_m": 5.38,
+          "width_m": 1.14,
+          "sill_m": 1.45,
+          "height_m": 0.8,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              4.78,
+              5.98
+            ],
+            "width_m": [
+              0.54,
+              1.74
+            ],
+            "height_m": [
+              0.42,
+              1.3
+            ],
+            "sill_m": [
+              1.05,
+              1.68
+            ]
+          },
+          "head_start_m": 2.25,
+          "head_end_m": 2.25
+        },
+        {
+          "id": "S03",
+          "side": "S",
+          "family": "d",
+          "leaves": 2,
+          "start_m": 6.4,
+          "end_m": 7.94,
+          "center_m": 7.17,
+          "width_m": 1.54,
+          "sill_m": 0.012,
+          "height_m": 2.248,
+          "editable": false,
+          "limits": {
+            "center_m": [
+              6.57,
+              7.77
+            ],
+            "width_m": [
+              0.94,
+              2.14
+            ],
+            "height_m": [
+              1.748,
+              2.748
+            ],
+            "sill_m": [
+              0.012,
+              0.412
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "S04",
+          "side": "S",
+          "family": "h",
+          "leaves": 1,
+          "start_m": 9.27,
+          "end_m": 10.41,
+          "center_m": 9.84,
+          "width_m": 1.14,
+          "sill_m": 1.45,
+          "height_m": 0.8,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              9.24,
+              10.44
+            ],
+            "width_m": [
+              0.54,
+              1.74
+            ],
+            "height_m": [
+              0.42,
+              1.3
+            ],
+            "sill_m": [
+              1.05,
+              1.68
+            ]
+          },
+          "head_start_m": 2.25,
+          "head_end_m": 2.25
+        },
+        {
+          "id": "S05",
+          "side": "S",
+          "family": "t",
+          "leaves": 1,
+          "start_m": 12.42,
+          "end_m": 13.06,
+          "center_m": 12.74,
+          "width_m": 0.64,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              12.14,
+              13.34
+            ],
+            "width_m": [
+              0.45,
+              1.24
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "W01",
+          "side": "W",
+          "family": "g",
+          "leaves": 1,
+          "start_m": 0.49,
+          "end_m": 2.116,
+          "center_m": 1.303,
+          "width_m": 1.626,
+          "sill_m": 0.045,
+          "height_m": 2.815339,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              0.703,
+              1.903
+            ],
+            "width_m": [
+              1.026,
+              2.226
+            ],
+            "height_m": [
+              2.315339,
+              3.315339
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.566874,
+          "head_end_m": 3.153804
+        },
+        {
+          "id": "W02",
+          "side": "W",
+          "family": "g",
+          "leaves": 1,
+          "start_m": 2.19,
+          "end_m": 3.816,
+          "center_m": 3.003,
+          "width_m": 1.626,
+          "sill_m": 0.045,
+          "height_m": 3.428981,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              2.403,
+              3.603
+            ],
+            "width_m": [
+              1.026,
+              2.226
+            ],
+            "height_m": [
+              2.928981,
+              3.45
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 3.180516,
+          "head_end_m": 3.767446
+        },
+        {
+          "id": "E01",
+          "side": "E",
+          "family": "t",
+          "leaves": 2,
+          "start_m": 4.97,
+          "end_m": 7.21,
+          "center_m": 6.09,
+          "width_m": 2.24,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              5.49,
+              6.69
+            ],
+            "width_m": [
+              1.64,
+              2.84
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        }
+      ]
+    },
+    "neuhausen": {
+      "slug": "neuhausen",
+      "title": "Нойхаузен",
+      "length_m": 23.078,
+      "depth_m": 8.034,
+      "floor_y_m": 0.22,
+      "eave_y_m": 3.03,
+      "ridge_y_m": 4.48,
+      "wall_core_m": 0.252,
+      "facade_board_pitch_m": 0.142,
+      "facade_board_gap_m": 0.0068,
+      "window_frame_m": 0.057,
+      "frame_reveal_m": 0.064,
+      "roof_head_clearance_m": 0.2,
+      "sign": -1,
+      "front_side": "N",
+      "base_finish": "wood",
+      "datum": "Проёмы: локально +м от верха/левого края листа; высоты проёма даны относительно чистого пола. Xw=sign*(x−L/2); Yw=z; Zw=sign*(v−D/2).",
+      "side_data": {
+        "N": {
+          "length_m": 23.078,
+          "junctions_m": [
+            4.22,
+            6.63,
+            13.36,
+            16.53,
+            18.54
+          ]
+        },
+        "S": {
+          "length_m": 23.078,
+          "junctions_m": [
+            4.73,
+            6.63,
+            11.14,
+            12.91,
+            15.46,
+            17.48,
+            19.72
+          ]
+        },
+        "W": {
+          "length_m": 8.034,
+          "junctions_m": [
+            5.47
+          ]
+        },
+        "E": {
+          "length_m": 8.034,
+          "junctions_m": [
+            4.04
+          ]
+        }
+      },
+      "windows": [
+        {
+          "id": "N01",
+          "side": "N",
+          "family": "t",
+          "leaves": 2,
+          "start_m": 0.46,
+          "end_m": 2.59,
+          "center_m": 1.525,
+          "width_m": 2.13,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              0.925,
+              2.125
+            ],
+            "width_m": [
+              1.53,
+              2.73
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "N02",
+          "side": "N",
+          "family": "t",
+          "leaves": 2,
+          "start_m": 7.9,
+          "end_m": 10.31,
+          "center_m": 9.105,
+          "width_m": 2.41,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              8.505,
+              9.705
+            ],
+            "width_m": [
+              1.81,
+              3.01
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "N03",
+          "side": "N",
+          "family": "t",
+          "leaves": 2,
+          "start_m": 10.4,
+          "end_m": 12.88,
+          "center_m": 11.64,
+          "width_m": 2.48,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              11.04,
+              12.24
+            ],
+            "width_m": [
+              1.88,
+              3.08
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "N04",
+          "side": "N",
+          "family": "t",
+          "leaves": 1,
+          "start_m": 14.13,
+          "end_m": 15.86,
+          "center_m": 14.995,
+          "width_m": 1.73,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              14.395,
+              15.595
+            ],
+            "width_m": [
+              1.13,
+              2.33
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "N05",
+          "side": "N",
+          "family": "t",
+          "leaves": 2,
+          "start_m": 19.55,
+          "end_m": 21.82,
+          "center_m": 20.685,
+          "width_m": 2.27,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              20.085,
+              21.285
+            ],
+            "width_m": [
+              1.67,
+              2.87
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "S01",
+          "side": "S",
+          "family": "s",
+          "leaves": 1,
+          "start_m": 1.8,
+          "end_m": 2.66,
+          "center_m": 2.23,
+          "width_m": 0.86,
+          "sill_m": 0.88,
+          "height_m": 1.37,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              1.63,
+              2.83
+            ],
+            "width_m": [
+              0.45,
+              1.46
+            ],
+            "height_m": [
+              0.87,
+              1.87
+            ],
+            "sill_m": [
+              0.48,
+              1.28
+            ]
+          },
+          "head_start_m": 2.25,
+          "head_end_m": 2.25
+        },
+        {
+          "id": "S02",
+          "side": "S",
+          "family": "s",
+          "leaves": 1,
+          "start_m": 5.23,
+          "end_m": 6.09,
+          "center_m": 5.66,
+          "width_m": 0.86,
+          "sill_m": 0.88,
+          "height_m": 1.37,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              5.06,
+              6.26
+            ],
+            "width_m": [
+              0.45,
+              1.46
+            ],
+            "height_m": [
+              0.87,
+              1.87
+            ],
+            "sill_m": [
+              0.48,
+              1.28
+            ]
+          },
+          "head_start_m": 2.25,
+          "head_end_m": 2.25
+        },
+        {
+          "id": "S03",
+          "side": "S",
+          "family": "r",
+          "leaves": 1,
+          "start_m": 7.89,
+          "end_m": 10.6,
+          "center_m": 9.245,
+          "width_m": 2.71,
+          "sill_m": 1.26,
+          "height_m": 0.99,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              8.645,
+              9.845
+            ],
+            "width_m": [
+              2.11,
+              3.2
+            ],
+            "height_m": [
+              0.49,
+              1.49
+            ],
+            "sill_m": [
+              0.86,
+              1.66
+            ]
+          },
+          "head_start_m": 2.25,
+          "head_end_m": 2.25
+        },
+        {
+          "id": "S04",
+          "side": "S",
+          "family": "h",
+          "leaves": 1,
+          "start_m": 11.29,
+          "end_m": 12.66,
+          "center_m": 11.975,
+          "width_m": 1.37,
+          "sill_m": 1.45,
+          "height_m": 0.8,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              11.375,
+              12.575
+            ],
+            "width_m": [
+              0.77,
+              1.97
+            ],
+            "height_m": [
+              0.42,
+              1.3
+            ],
+            "sill_m": [
+              1.05,
+              1.68
+            ]
+          },
+          "head_start_m": 2.25,
+          "head_end_m": 2.25
+        },
+        {
+          "id": "S05",
+          "side": "S",
+          "family": "d",
+          "leaves": 2,
+          "start_m": 12.92,
+          "end_m": 14.65,
+          "center_m": 13.785,
+          "width_m": 1.73,
+          "sill_m": 0.012,
+          "height_m": 2.248,
+          "editable": false,
+          "limits": {
+            "center_m": [
+              13.185,
+              14.385
+            ],
+            "width_m": [
+              1.13,
+              2.33
+            ],
+            "height_m": [
+              1.748,
+              2.748
+            ],
+            "sill_m": [
+              0.012,
+              0.412
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "S06",
+          "side": "S",
+          "family": "h",
+          "leaves": 1,
+          "start_m": 15.78,
+          "end_m": 17.09,
+          "center_m": 16.435,
+          "width_m": 1.31,
+          "sill_m": 1.45,
+          "height_m": 0.8,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              15.835,
+              17.035
+            ],
+            "width_m": [
+              0.71,
+              1.91
+            ],
+            "height_m": [
+              0.42,
+              1.3
+            ],
+            "sill_m": [
+              1.05,
+              1.68
+            ]
+          },
+          "head_start_m": 2.25,
+          "head_end_m": 2.25
+        },
+        {
+          "id": "S07",
+          "side": "S",
+          "family": "t",
+          "leaves": 1,
+          "start_m": 18.95,
+          "end_m": 19.75,
+          "center_m": 19.35,
+          "width_m": 0.8,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              18.75,
+              19.95
+            ],
+            "width_m": [
+              0.45,
+              1.4
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "W01",
+          "side": "W",
+          "family": "t",
+          "leaves": 1,
+          "start_m": 4.46,
+          "end_m": 5.21,
+          "center_m": 4.835,
+          "width_m": 0.75,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              4.235,
+              5.435
+            ],
+            "width_m": [
+              0.45,
+              1.35
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        },
+        {
+          "id": "E01",
+          "side": "E",
+          "family": "t",
+          "leaves": 2,
+          "start_m": 4.88,
+          "end_m": 7.47,
+          "center_m": 6.175,
+          "width_m": 2.59,
+          "sill_m": 0.045,
+          "height_m": 2.215,
+          "editable": true,
+          "limits": {
+            "center_m": [
+              5.575,
+              6.775
+            ],
+            "width_m": [
+              1.99,
+              3.19
+            ],
+            "height_m": [
+              1.715,
+              2.715
+            ],
+            "sill_m": [
+              0.04,
+              0.445
+            ]
+          },
+          "head_start_m": 2.26,
+          "head_end_m": 2.26
+        }
+      ]
+    }
+  }
+}

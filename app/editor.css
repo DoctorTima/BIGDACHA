@@ -1,0 +1,109 @@
+/* Рабочее место плана (app/editor.js): общий стиль для конструктора и конфигуратора */
+.ed .seg { display: inline-flex; border: 1px solid #000; }
+.ed .seg button { min-height: 42px; padding: 0 14px; border: 0; border-left: 1px solid #000; background: #fff; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.ed .seg button:first-child { border-left: 0; }
+.ed .seg button:hover { background: var(--soft); }
+.ed .seg button[aria-pressed="true"] { background: #000; color: #fff; }
+.ed { border: 1px solid #000; background: #fff; overflow: hidden; container: ed / inline-size; --edh: clamp(400px, calc(100dvh - 300px), 660px); }
+.ed-bar { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--line); }
+.ed-ttl { display: flex; flex-direction: column; min-width: 0; flex: 1 1 200px; }
+.ed-ttl b { font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ed-ttl span { font-size: 14px; font-variant-numeric: tabular-nums; }
+.ed-tools { gap: 6px; }
+.btn.ic-only { padding: 0; width: 44px; gap: 0; }
+.btn .ic { flex: none; }
+.btn--danger { border-color: var(--error); color: var(--error); }
+.btn--danger:hover { background: var(--error-soft); }
+.ed-panes { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+.ed[data-view="plan"] .ed-panes { grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); }
+.ed[data-view="3d"] .ed-panes { grid-template-columns: minmax(0, 1fr); }
+.ed[data-view="plan"] .ed-3d, .ed[data-view="3d"] .ed-canvas, .ed[data-view="3d"] .insp { display: none; }
+.ed-canvas { position: relative; height: var(--edh); background: #fcfcfb; overflow: hidden; border-right: 1px solid var(--line); touch-action: none; }
+.ed-svg { position: absolute; inset: 0; touch-action: none; }
+/* масштаб плана */
+.ed-zoom { position: absolute; right: 10px; bottom: 10px; z-index: 2; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.ed-zoom button { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; min-width: 42px; height: 42px; padding: 0 10px; border: 1px solid #000; background: rgba(255, 255, 255, .96); color: #000; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; justify-content: center; }
+.ed-zoom button:hover:not(:disabled) { background: var(--soft); }
+.ed-zoom button:disabled { display: none; }
+.ed-zoom button[aria-pressed="true"] { background: #000; color: #fff; }
+.ed-zoom button:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+/* план на весь экран: план и инспектор поверх страницы */
+.ed.is-full .ed-panes { position: fixed; inset: 0; z-index: 1000; background: #fff; overflow: auto; }
+.ed.is-full .ed-canvas, .ed.is-full[data-view="plan"] .ed-canvas { height: 100dvh; }
+.ed.is-full .ed-side, .ed.is-full[data-view="3d"] .ed-side { height: 100dvh; overflow: auto; }
+html.ed-lock, html.ed-lock body { overflow: hidden; }
+.ed-canvas svg { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; }
+.ed[data-view="plan"] .ed-canvas { height: clamp(440px, calc(100dvh - 280px), 780px); }
+.ed-side { display: flex; flex-direction: column; min-width: 0; height: var(--edh); }
+.ed[data-view="plan"] .ed-side { height: auto; }
+.ed[data-view="3d"] .ed-side { height: clamp(440px, calc(100dvh - 280px), 780px); }
+.ed-3d { position: relative; flex: 1 1 auto; min-height: 220px; display: flex; flex-direction: column; background: #e9eaea; border-top: 1px solid var(--line); }
+.ed[data-view="3d"] .ed-3d { border-top: 0; }
+.v3d { flex: 1; min-height: 0; position: relative; background: #e9eaea; }
+.v3d .ld { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; font-size: 14px; color: var(--muted); }
+.ed-3dbar { position: absolute; inset: 12px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; pointer-events: none; }
+.ed-3dbar > * { pointer-events: auto; }
+.ed-3dbar .chip { background: rgba(255, 255, 255, .94); }
+.ed-3dbar .chip[aria-pressed="true"] { background: #000; color: #fff; }
+.ed-3dbar .hint { background: rgba(255, 255, 255, .88); padding: 4px 8px; pointer-events: none; }
+.insp { padding: 14px 16px 16px; background: #fff; flex: 0 1 auto; overflow: auto; max-height: 70%; }
+.ed[data-view="plan"] .insp { max-height: none; }
+.rtabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.rtabs .chip { min-height: 36px; padding: 0 12px; font-size: 14px; }
+.insp-0 { display: flex; gap: 12px; align-items: flex-start; }
+.insp-0 > .ic { color: var(--muted); margin-top: 2px; flex: none; }
+.insp-0 b { display: block; font-size: 15px; font-weight: 600; }
+.insp-0 small { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+.insp-h { display: flex; align-items: center; gap: 10px; }
+.insp-ic { width: 38px; height: 38px; background: var(--soft); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.insp-t { flex: 1; min-width: 0; }
+.insp-t b { display: block; font-size: 16px; font-weight: 600; }
+.insp-t small { display: block; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.insp-x { width: 44px; height: 44px; border: 0; background: transparent; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; margin: -6px -8px -6px 0; flex: none; }
+.insp-x:hover { background: var(--soft); color: #000; }
+.insp-b { margin-top: 12px; display: grid; gap: 12px; }
+.stps { display: flex; flex-wrap: wrap; gap: 8px; }
+.stp { display: inline-flex; align-items: center; gap: 0; padding-left: 12px; border: 1px solid #8a8a86; background: #fff; }
+.stp span { font-size: 14px; color: var(--muted); margin-right: 6px; }
+.stp output { min-width: 66px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 15px; }
+.stp-b { width: 44px; height: 44px; border: 0; border-left: 1px solid var(--line); background: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.stp-b:hover { background: var(--soft); }
+.stp-b:active { transform: translateY(1px); }
+.insp-acts { gap: 8px; }
+.insp-g > span { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.insp-g .row { gap: 6px; }
+.insp-hint { font-size: 14px; line-height: 20px; color: var(--muted); margin: 0; }
+.ed-low { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; margin-top: 28px; }
+@media (max-width: 899px) { .ed-low { grid-template-columns: 1fr; gap: 28px; } }
+.ed-card { border-top: 1px solid var(--line); padding-top: 18px; }
+.ed-card .h3 { margin: 0 0 12px; }
+.ed-card .h3.mt2 { margin-top: 28px; }
+.ed-low .chip { white-space: normal; text-align: left; height: auto; min-height: 40px; padding: 8px 14px; line-height: 1.3; }
+.ed-say { margin-top: 12px; flex-wrap: nowrap; }
+.ed-say .input { flex: 1; min-width: 0; }
+.hist-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-height: 280px; overflow: auto; }
+.hist-l button { width: 100%; min-height: 40px; text-align: left; border: 0; background: transparent; padding: 6px 10px; font-size: 14px; cursor: pointer; }
+.hist-l button:hover { background: var(--soft); }
+.hist-l li[aria-current="step"] button { background: var(--soft-2); font-weight: 600; box-shadow: inset 3px 0 0 #000; }
+.hist-l li.undone button { color: var(--muted); }
+.hist-l li.muted { padding: 4px 10px; font-size: 14px; }
+@container ed (max-width: 760px) {
+  .ed-panes, .ed[data-view="plan"] .ed-panes { grid-template-columns: minmax(0, 1fr); }
+  .ed-canvas, .ed[data-view="plan"] .ed-canvas { height: min(80cqi, 520px); border-right: 0; border-bottom: 1px solid var(--line); }
+  .ed-side, .ed[data-view="3d"] .ed-side { height: auto; }
+  .insp { max-height: none; }
+  .ed-3d { flex: none; height: 320px; }
+  .ed[data-view="3d"] .ed-3d { height: min(110cqi, 540px); }
+  .ed .seg { order: 3; width: 100%; }
+  .ed .seg button { flex: 1; }
+  .ed-zoom span { display: none; }
+  .ed.is-full .ed-canvas, .ed.is-full[data-view="plan"] .ed-canvas { height: calc(100dvh - 120px); }
+  .ed.is-full .ed-side { height: auto; }
+}
+
+
+/* сенсорный экран: вертикальный свайп по плану листает страницу, предметы и стены тянутся пальцем;
+   приближенный план двигается пальцем во все стороны */
+.ed-canvas, .ed-svg, .ed-svg > svg { touch-action: pan-y !important; }
+.ed-canvas.zoomed, .ed-canvas.zoomed .ed-svg, .ed-canvas.zoomed .ed-svg > svg, .ed.is-full .ed-canvas, .ed.is-full .ed-svg, .ed.is-full .ed-svg > svg { touch-action: none !important; }
+@media (max-width: 899px) { .v3d canvas { touch-action: pan-y !important; } }

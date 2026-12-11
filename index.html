@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>window.BD_LOCK = {"open": ["pillau", "labiau"], "ep": ["labiau"]};</script>
+<meta name="robots" content="noindex">
+<title>Прототип DGC Interactive для БигДача</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Настройте серийный дом БигДача или соберите свою планировку в корпусе БигДача.">
+<script>
+  /* совместимость со ссылками исходного DEMO: index.html?project=… открывает конфигуратор */
+  (function () { var q = new URLSearchParams(location.search); if (q.get("project")) location.replace("./configurator.html" + location.search + (q.get("step") ? "" : "&step=3")); })();
+</script>
+<link rel="stylesheet" href="./app/bd.css">
+<style>
+  .choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); padding: 0 calc(var(--grid-pad) - var(--pad)); margin-top: 16px; }
+  @media (max-width: 799px) { .choice { grid-template-columns: 1fr; } }
+  .tile { display: grid; gap: 10px; align-content: start; text-decoration: none; color: inherit; }
+  .tile__img { aspect-ratio: 451 / 320; width: 100%; object-fit: cover; background: #f3f3f1; }
+  .tile__img--plan { object-fit: contain; background: #fff; border: 1px solid var(--line); padding: 12px; }
+  .tile p { margin: 0; font-size: 14px; line-height: 22px; color: var(--muted); max-width: 52ch; }
+  .tile .btn { justify-self: start; margin-top: 6px; }
+  .sec { margin-top: 96px; }
+  @media (max-width: 639px) { .sec { margin-top: 64px; } }
+  .saved > div { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .saved span small { display: block; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+<header class="bd-head">
+  <div class="bd-head__row">
+    <a class="bd-logo pv-mark" href="./index.html" aria-label="Прототип DGC Interactive: выбор инструмента"><b>DGC Interactive</b><span>прототип для БигДача</span></a>
+    <nav class="bd-nav" id="nav" aria-label="Разделы">
+      <a href="https://bigdacha.com/prefab" rel="noopener">Серийные проекты</a>
+      <a href="./configurator.html">Конфигуратор</a>
+      <a href="./constructor.html">Конструктор планировки</a>
+    </nav>
+    <div class="bd-head__right">
+      <a class="bd-saved" href="#saved"><svg class="icon" aria-hidden="true"><use href="./app/icons.svg#i-bookmark-simple"/></svg><span class="label">Мои варианты</span> <b id="savedCount"></b></a>
+      <button class="bd-burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="page">
+  <h1 class="h1">Свой дом БигДача</h1>
+  <p class="lead">Настройте серийный дом или соберите свою планировку в корпусе БигДача.</p>
+  <div class="choice">
+    <a class="tile" href="./configurator.html">
+      <img class="tile__img" src="./media/pillau/facade_variant_02.webp" alt="Пиллау с чёрным фасадом и террасой">
+      <span class="h3">Настроить серийный дом</span>
+      <p>Семь проектов, заводской план с правками перегородок и мебели, обшивка, цвет фасада и кровли, терраса и окна в 3D. Итог: эскизный проект, файл модели и комплектация.</p>
+      <span class="btn">Настроить серийный дом<svg class="icon" aria-hidden="true"><use href="./app/icons.svg#i-arrow-right"/></svg></span>
+    </a>
+    <a class="tile" href="./constructor.html">
+      <img class="tile__img tile__img--plan" src="./constructor-plans/pillau.jpg" alt="Лист планировки Пиллау">
+      <span class="h3">Собрать свою планировку</span>
+      <p>Расскажите, как живёт семья. Подберём корпус, покажем три схемы и сохраним эскиз для архитектора.</p>
+      <span class="btn">Собрать свою планировку<svg class="icon" aria-hidden="true"><use href="./app/icons.svg#i-arrow-right"/></svg></span>
+    </a>
+  </div>
+
+  <section class="sec" aria-labelledby="hSerial">
+    <h2 class="h2" id="hSerial">Серийные проекты</h2>
+    <div class="grid3 mt" id="catalog" style="margin-top:32px"></div>
+  </section>
+
+  <section class="sec" id="saved" aria-labelledby="hSaved">
+    <h2 class="h2" id="hSaved">Мои варианты</h2>
+    <p class="hint">Хранятся только в этом браузере. Ничего не отправляется.</p>
+    <div class="saved" id="savedList"></div>
+  </section>
+</main>
+<script type="module">
+  import { $, esc, plural, store, KEYS, catalog, initShell, priceShort, LOCK_SVG } from "./app/shell.js";
+  initShell();
+  const FIN = { wood: "дерево", black: "чёрный", green: "зелёный", graphite: "графит", silver: "серебристо-серый", lightlarch: "светлая лиственница", honey: "медовый", teak: "тик", barnred: "красный амбарный", pine: "хвойный" };
+  try {
+    const list = (await catalog()).sort((a, b) => (a.locked - b.locked) || (a.order - b.order));
+    const by = Object.fromEntries(list.map((h) => [h.slug, h]));
+    $("catalog").innerHTML = list.map((h) => h.locked ? `<div class="card card--locked" aria-disabled="true"><span class="card__imgw"><img class="card__img" src="./${h.card}" alt="" loading="lazy"><span class="lockbadge" role="img" aria-label="Недоступно">${LOCK_SVG}</span></span><span class="card__title">${esc(h.label)} | ${h.area_m2}м2</span><span class="card__price">${esc(priceShort(h))}</span></div>` : `<a class="card" href="./configurator.html?project=${h.slug}&step=2"><img class="card__img" src="./${h.card}" alt="" loading="lazy"><span class="card__title">${esc(h.label)} | ${h.area_m2}м2</span><span class="card__price">${esc(priceShort(h))}</span></a>`).join("");
+    const cfgs = store.get(KEYS.saved, []) || [], sks = store.get(KEYS.sketches, []) || [];
+    const rows = [
+      ...cfgs.map((x) => ({ at: x.at, t: `${by[x.cfg.project]?.label || x.cfg.project}: ${x.cfg.cladding === "larch" ? "планкен" : "финский профиль"}, ${FIN[x.cfg.finish] || x.cfg.finish}, ${x.cfg.terrace ? "с террасой" : "без террасы"}${x.cfg.windows?.length ? `, окна: ${x.cfg.windows.length}` : ""}`, s: "Комплектация серийного дома", href: `./configurator.html?${new URLSearchParams({ project: x.cfg.project, finish: x.cfg.finish, cladding: x.cfg.cladding || "finnish", terrace: x.cfg.terrace ? "on" : "off" })}${x.cfg.windows?.length ? "&w=" + btoa(unescape(encodeURIComponent(JSON.stringify(x.cfg.windows)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "") : ""}&step=4` })),
+      ...sks.map((x) => ({ at: Date.parse(x.updatedAt), t: x.title, s: "Эскиз планировки · " + (x.shellLabel || ""), href: `./constructor.html?sketch=${encodeURIComponent(x.id)}` })),
+    ].sort((a, b) => b.at - a.at);
+    $("savedList").innerHTML = rows.length ? rows.map((r) => `<div><span>${esc(r.t)}<small>${esc(r.s)} · ${new Date(r.at).toLocaleString("ru-RU", { dateStyle: "short", timeStyle: "short" })}</small></span><a class="btn btn--sm" href="${r.href}">Открыть</a></div>`).join("") : `<p class="hint" style="margin-top:12px">Пока пусто. Сохранённые комплектации и эскизы появятся здесь.</p>`;
+  } catch (e) { $("catalog").innerHTML = `<div class="alert"><b>Каталог не открылся</b>${esc(e.message)} Запустите сайт через локальный сервер.</div>`; }
+</script>
+</body>
+</html>

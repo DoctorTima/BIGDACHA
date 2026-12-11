@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>window.BD_LOCK = {"open": ["pillau", "labiau"], "ep": ["labiau"]};</script>
+<meta name="robots" content="noindex">
+<title>Конфигуратор · прототип DGC Interactive</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Выберите серийный дом БигДача, измените планировку, настройте обшивку, цвет фасада и кровли, террасу и окна в 3D и сохраните вариант.">
+<link rel="stylesheet" href="./app/bd.css">
+<link rel="stylesheet" href="./app/configurator.css">
+<link rel="stylesheet" href="./app/ep.css">
+<link rel="stylesheet" href="./app/editor.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+<header class="bd-head">
+  <div class="bd-head__row">
+    <a class="bd-logo pv-mark" href="./index.html" aria-label="Прототип DGC Interactive: выбор инструмента"><b>DGC Interactive</b><span>прототип для БигДача</span></a>
+    <nav class="bd-nav" id="nav" aria-label="Разделы">
+      <a href="https://bigdacha.com/prefab" rel="noopener">Серийные проекты</a>
+      <a href="./configurator.html" aria-current="page">Конфигуратор</a>
+      <a href="./constructor.html" id="navBuilder">Конструктор планировки</a>
+    </nav>
+    <div class="bd-head__right">
+      <a class="bd-saved" href="./index.html#saved"><svg class="icon" aria-hidden="true"><use href="./app/icons.svg#i-bookmark-simple"/></svg><span class="label">Мои варианты</span> <b id="savedCount"></b></a>
+      <button class="bd-burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="page">
+  <h1 class="h1">Конфигуратор дома</h1>
+  <ol class="steps" id="steps" aria-label="Шаги"></ol>
+
+  <section class="step" id="s1" aria-labelledby="t1">
+    <h2 class="sr" id="t1" tabindex="-1">Выбор дома</h2>
+    <div class="filters">
+      <div class="chips" id="bedFilters" role="group" aria-label="Число спален"></div>
+      <p class="hint" id="resultCount" aria-live="polite"></p>
+    </div>
+    <div class="grid3" id="houses"></div>
+  </section>
+
+  <section class="step" id="s2" aria-labelledby="t2">
+    <div class="lay-head">
+      <div><h2 class="h3" id="t2" tabindex="-1">Планировка</h2>
+        <p class="hint" id="layHint"></p></div>
+      <div class="row lay-acts" id="layActs"></div>
+    </div>
+    <div id="layWs" class="mt"></div>
+    <details class="lay-cmp mt2" id="cmpBox">
+      <summary>Сравнить с другим домом по плану</summary>
+      <p class="hint mt">Слева направо: оригинальный лист БигДача и его оцифровка в одном масштабе. Цены — опубликованные базовые, на 07.12.2026.</p>
+      <div id="compareAdd" class="mt"></div>
+      <div id="whereArea" class="mt"></div>
+      <div class="compare mt" id="compare"></div>
+    </details>
+  </section>
+
+  <section class="step" id="s3" aria-labelledby="t3">
+    <div class="work">
+      <div class="stagecol">
+        <div class="stage" id="stage" data-mode="3d">
+          <canvas id="scene" aria-label="Модель дома. Перетаскивание или стрелки поворачивают, плюс и минус приближают." tabindex="0"></canvas>
+          <img id="stageImg" alt="" hidden>
+          <div class="stage__plan" id="stagePlan" hidden></div>
+          <svg id="pickOverlay" class="pick" aria-hidden="true"><polygon id="pickPoly"></polygon><g id="pickGrab"><rect x="-38" y="-20" width="76" height="40"></rect><text id="pickText" text-anchor="middle" y="5"></text></g></svg>
+          <div class="stage__status" id="stageStatus" role="status"></div>
+          <div class="stage__tools">
+            <div class="seg seg--light" role="group" aria-label="Что показать" id="modes">
+              <button type="button" data-mode="3d" aria-pressed="true">3D</button>
+              <button type="button" data-mode="photo" aria-pressed="false">Фото</button>
+              <button type="button" data-mode="plan" aria-pressed="false">План</button>
+            </div>
+            <div class="row" id="orbitTools">
+              <button class="iconbtn light" type="button" id="zoomOut" aria-label="Отдалить"><svg class="icon"><use href="./app/icons.svg#i-minus"/></svg></button>
+              <button class="iconbtn light" type="button" id="resetView" aria-label="Исходный ракурс"><svg class="icon"><use href="./app/icons.svg#i-frame-corners"/></svg></button>
+              <button class="iconbtn light" type="button" id="zoomIn" aria-label="Приблизить"><svg class="icon"><use href="./app/icons.svg#i-plus"/></svg></button>
+            </div>
+          </div>
+          <div class="stage__photo" id="photoNav" hidden>
+            <button class="iconbtn light" type="button" id="prevPhoto" aria-label="Предыдущее фото"><svg class="icon"><use href="./app/icons.svg#i-arrow-left"/></svg></button>
+            <span id="photoCount" class="small"></span>
+            <button class="iconbtn light" type="button" id="nextPhoto" aria-label="Следующее фото"><svg class="icon"><use href="./app/icons.svg#i-arrow-right"/></svg></button>
+          </div>
+        </div>
+        <p class="small muted mt" id="stageNote"></p>
+        <div class="elev" id="elevBox">
+          <div class="row row--between">
+            <h3 class="h3" id="wallTitle">Окна</h3>
+            <div class="sidetabs" id="sides" role="group" aria-label="Стена"></div>
+          </div>
+          <div class="elev__scroll"><svg id="elev" viewBox="0 0 760 210" role="group" aria-label="Развёртка стены: выберите окно"></svg></div>
+          <p class="elev__hint">Нажмите на окно и тяните его вдоль стены. Схема листается вбок.</p>
+        </div>
+      </div>
+      <aside class="side" id="side" aria-label="Отделка и окна">
+        <h2 class="h2" id="t3" tabindex="-1"></h2>
+        <div class="opt">
+          <div class="label" id="lblClad">Материал обшивки</div>
+          <div class="matlist" role="radiogroup" aria-labelledby="lblClad" id="cladding"></div>
+        </div>
+        <div class="opt">
+          <div class="row row--between"><span class="label" id="lblFin">Цвет фасада</span><span class="small" id="finName"></span></div>
+          <div class="swatches" role="radiogroup" aria-labelledby="lblFin" id="finishes"></div>
+          <p class="hint" id="finNote"></p>
+        </div>
+        <div class="opt">
+          <div class="row row--between"><span class="label" id="lblRoof">Цвет кровли</span><span class="small" id="roofName"></span></div>
+          <div class="swatches" role="radiogroup" aria-labelledby="lblRoof" id="roofs"></div>
+          <p class="hint" id="roofNote"></p>
+        </div>
+        <div class="opt">
+          <div class="label" id="lblTer">Терраса</div>
+          <div class="seg" role="group" aria-labelledby="lblTer" id="terrace">
+            <button type="button" data-t="on" aria-pressed="true">С террасой</button>
+            <button type="button" data-t="off" aria-pressed="false">Без террасы</button>
+          </div>
+          <p class="hint" id="terNote"></p>
+        </div>
+        <div class="opt" id="winBox">
+          <div class="row row--between"><span class="label">Окно</span><button class="linkbtn" type="button" id="winReset">Вернуть исходное</button></div>
+          <label class="sr" for="winSelect">Выбранное окно</label>
+          <select class="select" id="winSelect"></select>
+          <div id="winFields" class="winfields"></div>
+          <div id="winMsg" role="status" aria-live="polite"></div>
+        </div>
+        <div class="opt">
+          <div class="row">
+            <button class="btn btn--sm" type="button" id="undo" aria-keyshortcuts="Control+Z"><svg class="icon"><use href="./app/icons.svg#i-arrow-counter-clockwise"/></svg>Отменить</button>
+            <button class="btn btn--sm" type="button" id="compareBtn" aria-pressed="false"><svg class="icon"><use href="./app/icons.svg#i-eye"/></svg>Исходный дом</button>
+          </div>
+        </div>
+        <div class="price">
+          <div class="label">Цена базового дома</div>
+          <div class="price__v" id="priceV"></div>
+          <p class="hint" id="priceNote"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="step" id="s4" aria-labelledby="t4"></section>
+  <section class="step" id="s5" aria-labelledby="t5"></section>
+
+  <div class="stepbar" id="stepbar">
+    <div class="stepbar__state" id="barState" aria-live="polite"></div>
+    <div class="stepbar__actions">
+      <button class="btn" id="barBack" type="button"><svg class="icon" aria-hidden="true"><use href="./app/icons.svg#i-arrow-left"/></svg>Назад</button>
+      <button class="btn btn--primary" id="barNext" type="button"></button>
+    </div>
+  </div>
+</main>
+<noscript><p class="page">Для конфигуратора нужен JavaScript. Планы и фото открываются в <a href="./atlas.html">атласе проектов</a>.</p></noscript>
+<script src="./engine/gen.js"></script>
+<script src="./engine/plan2d.js"></script>
+<script src="./engine/rules.js"></script>
+<script src="./engine/roomedit.js"></script>
+<script src="./engine/brief.js"></script>
+<script src="./engine/finish.js"></script>
+<script src="./engine/house3d.js"></script>
+<script src="./engine/sketch.js"></script>
+<script src="./engine/dxf.js"></script>
+<script>
+  /* штамп эскизного проекта и DXF: имя, префикс кода и знак производителя */
+  window.OT_BRAND = { name: "DGC Interactive", phone: "", prefix: "DGC", watermark: false };
+</script>
+<script type="module" src="./app/configurator.js"></script>
+</body>
+</html>

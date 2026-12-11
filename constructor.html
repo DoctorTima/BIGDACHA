@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>window.BD_LOCK = {"open": ["pillau", "labiau"], "ep": ["labiau"]};</script>
+<meta name="robots" content="noindex">
+<title>Конструктор планировки · прототип DGC Interactive</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Опишите дом своими словами, сравните варианты планировки в серийном корпусе БигДача, отредактируйте план и 3D со стенами, окнами и мебелью и соберите эскизный проект.">
+<link rel="stylesheet" href="./app/bd.css">
+<link rel="stylesheet" href="./app/constructor.css">
+<link rel="stylesheet" href="./app/editor.css">
+<link rel="stylesheet" href="./app/ep.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+<header class="bd-head">
+  <div class="bd-head__row">
+    <a class="bd-logo pv-mark" href="./index.html" aria-label="Прототип DGC Interactive: выбор инструмента"><b>DGC Interactive</b><span>прототип для БигДача</span></a>
+    <nav class="bd-nav" id="nav" aria-label="Разделы">
+      <a href="https://bigdacha.com/prefab" rel="noopener">Серийные проекты</a>
+      <a href="./configurator.html" id="navConfig">Конфигуратор</a>
+      <a href="./constructor.html" aria-current="page">Конструктор планировки</a>
+    </nav>
+    <div class="bd-head__right">
+      <a class="bd-saved" href="./index.html#saved"><svg class="icon" aria-hidden="true"><use href="./app/icons.svg#i-bookmark-simple"/></svg><span class="label">Мои варианты</span> <b id="savedCount"></b></a>
+      <button class="bd-burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="page">
+  <h1 class="h1">Конструктор планировки</h1>
+  <ol class="steps" id="steps" aria-label="Шаги"></ol>
+  <section class="step" id="s1" aria-labelledby="t1"></section>
+  <section class="step" id="s2" aria-labelledby="t2"></section>
+  <section class="step" id="s3" aria-labelledby="t3"></section>
+  <section class="step" id="s4" aria-labelledby="t4"></section>
+  <section class="step" id="s5" aria-labelledby="t5"></section>
+  <div class="stepbar" id="stepbar">
+    <div class="stepbar__state" id="barState" aria-live="polite"></div>
+    <div class="stepbar__actions">
+      <button class="btn" id="barBack" type="button"><svg class="icon" aria-hidden="true"><use href="./app/icons.svg#i-arrow-left"/></svg>Назад</button>
+      <button class="btn btn--primary" id="barNext" type="button"></button>
+    </div>
+  </div>
+</main>
+<noscript><p class="page">Для конструктора нужен JavaScript. Оригинальные планы открываются в <a href="./atlas.html">атласе проектов</a>.</p></noscript>
+<script src="./engine/gen.js"></script>
+<script src="./engine/plan2d.js"></script>
+<script src="./engine/rules.js"></script>
+<script src="./engine/roomedit.js"></script>
+<script src="./engine/brief.js"></script>
+<script src="./engine/finish.js"></script>
+<script src="./engine/house3d.js"></script>
+<script src="./engine/sketch.js"></script>
+<script src="./engine/dxf.js"></script>
+<script>
+  /* штамп эскизного проекта и DXF: имя, префикс кода и знак производителя */
+  window.OT_BRAND = { name: "DGC Interactive", phone: "", prefix: "DGC", watermark: false };
+</script>
+<script type="module" src="./app/constructor.js"></script>
+</body>
+</html>
